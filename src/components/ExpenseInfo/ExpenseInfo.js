@@ -4,7 +4,6 @@ import styles from "./ExpenseInfo.module.css";
 const ExpenseInfo = ({ expenses }) => {
   let profitAmount = 0;
   let lossAmount = 0;
-  console.log(expenses);
   const grandTotal = expenses.reduce((acc, currentExpense) => {
     const currentExpenseAmount = parseInt(currentExpense.amount);
     if (currentExpenseAmount < 0) {

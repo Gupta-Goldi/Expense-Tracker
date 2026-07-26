@@ -65,12 +65,10 @@ function App() {
   const getData = async () => {
     try {
       const snapshot = await getDocs(collection(db, "expenses"));
-      console.log(snapshot.docs);
       const expenses = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
-      console.log(expenses);
       dispatch({
         type: "GET_EXPENSES",
         payload: { expenses },
